@@ -1,0 +1,73 @@
+name: skillbridge_ai
+description: >-
+  SkillBridge AI — AI-powered collaborative learning, accountability, and project showcase
+  platform integrated with bdapps Carrier Billing (National Android Development Bootcamp).
+version: 1.0.0+1
+publish_to: none
+
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+  flutter: '>=3.19.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # State Management & Dependency Injection
+  flutter_riverpod: ^2.5.1
+  riverpod_annotation: ^2.3.5
+
+  # Navigation & Routing
+  go_router: ^14.2.0
+
+  # Networking & API Gateway
+  dio: ^5.5.0
+
+  # Data Immutability & Serialization
+  freezed_annotation: ^2.4.1
+  json_annotation: ^4.9.0
+
+  # BaaS & Realtime Database
+  supabase_flutter: ^2.5.0
+
+  # Local Offline Storage & Caching
+  hive: ^2.2.3
+  hive_flutter: ^1.1.0
+  flutter_secure_storage: ^9.2.2
+
+  # Firebase Observability & Push Notifications
+  firebase_core: ^3.1.1
+  firebase_analytics: ^11.2.0
+  firebase_crashlytics: ^4.0.2
+  firebase_messaging: ^15.0.2
+
+  # Environment & Utilities
+  flutter_dotenv: ^5.1.0
+  uuid: ^4.4.0
+  intl: ^0.19.0
+  connectivity_plus: ^6.0.3
+
+  # UI Design System & Animations
+  google_fonts: ^6.2.1
+  flutter_animate: ^4.5.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  # Code Quality & Linter
+  very_good_analysis: ^6.0.0
+
+  # Code Generation Engine
+  build_runner: ^2.4.11
+  freezed: ^2.5.2
+  json_serializable: ^6.8.0
+  riverpod_generator: ^2.4.0
+
+  # Unit & Repository Testing
+  mocktail: ^1.0.3
+
+flutter:
+  uses-material-design: true
+  assets:
+    - .env

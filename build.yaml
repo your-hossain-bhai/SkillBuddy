@@ -1,0 +1,14 @@
+targets:
+  $default:
+    builders:
+      freezed:
+        options:
+          build_extensions:
+            '^lib/{{path}}.dart': 'lib/{{path}}.freezed.dart'
+      json_serializable:
+        options:
+          explicit_to_json: true
+          any_map: true
+      riverpod_generator:
+        options:
+          provider_name_suffix: Provider
