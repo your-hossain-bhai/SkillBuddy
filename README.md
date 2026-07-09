@@ -1,106 +1,93 @@
-# SkillBridge AI (SkillBuddy) 🚀
-**The Carrier-Verified Engineering Ecosystem for Next-Generation Developers & Co-Founders**
+# SkillBridge AI
 
-[![Flutter & Riverpod Clean Architecture](https://img.shields.io/badge/Architecture-Clean%20%7C%20Riverpod-6366F1?style=for-the-badge&logo=flutter)](https://flutter.dev)
-[![bdapps Carrier Billing Gateway](https://img.shields.io/badge/bdapps%20Billing-BDT%205%2FDay%20%7C%20S1000%20Verified-10B981?style=for-the-badge)](https://developer.bdapps.com)
-[![Google Gemini 2.5 Pro & pgvector RAG](https://img.shields.io/badge/AI%20Engine-Gemini%202.5%20Pro%20%2B%20pgvector-F59E0B?style=for-the-badge&logo=google)](https://ai.google.dev)
-[![Offline-First <16ms Hydration](https://img.shields.io/badge/Storage-Hive%20Offline%20Cache%20(%3C16ms)-38BDF8?style=for-the-badge)](https://pub.dev/packages/hive_flutter)
+## About the Project
 
----
+I built SkillBridge AI because I believe learning software development shouldn't be a lonely journey. Many students and self-taught developers struggle to stay consistent, find the right learning path, or connect with people who share similar goals. Existing platforms usually focus on courses or certifications, but very few encourage people to learn by building, sharing progress, and collaborating with others.
 
-## 🌟 Executive Summary & Evaluation Compliance
+SkillBridge AI is my attempt to solve that problem. It is an AI-powered collaborative learning platform where developers can learn in public, document their progress, participate in challenges, showcase projects, and discover teammates for future ideas. Instead of treating AI as just another chatbot, I want it to act as a personal mentor that helps users plan their learning journey, review progress, recommend resources, and provide meaningful guidance throughout the process.
 
-**SkillBridge AI (SkillBuddy)** (`https://github.com/your-hossain-bhai/SkillBuddy.git`) is a production-grade, highly scalable mobile SaaS and web platform engineered to transform solo learning into verifiable engineering habits and high-impact startup team formation across Bangladesh and global tech hubs.
+The project is being developed using Flutter with a strong focus on clean architecture, scalability, and maintainability. My goal is to build something that feels like a real production application rather than a competition prototype. Every feature is designed to be modular, reusable, and easy to extend as the platform grows.
 
-### 🛡️ National App Evaluation Panel & bdapps Compliance Highlights
-We have built **SkillBridge AI** under strict **100% compliance** with the official **`developer.bdapps.com` OpenAPI / Swagger Specification**:
-1. **Carrier Billing Value Proposition (`BDT 5/Day` + VAT):**
-   * Clear, transparent pricing communicated instantly inside our paywall (`BdappsPaywallModal` in `lib/features/subscription/presentation/widgets/bdapps_paywall_modal.dart`).
-   * Validates Bangladeshi phone numbers (`018...`, `016...`, `017...`) and triggers official SMS verification via `/otp/request`.
-2. **Strict Status Code `S1000` Verification:**
-   * Every network call interceptor specifically checks `response.data['statusCode'] == 'S1000'`. Any failure (`E1000`, `E1351`, etc.) is mapped cleanly into a domain `AppException.api()` error dialog without crashing (`lib/features/subscription/data/datasources/bdapps_remote_data_source.dart`).
-3. **Mandatory 1-Click Unsubscription Compliance (`action: 0`):**
-   * To ensure zero user entrapment and fulfill evaluation mandates, we provide an explicit, 1-click **"Cancel Subscription (Unsubscribe)"** button inside `SubscriptionSettingsScreen` (`lib/features/subscription/presentation/screens/subscription_settings_screen.dart`).
-   * Clicking this immediately triggers `/subscription/send` with `action: 0` and downgrades the subscriber to our Free Tier in `<16ms` via optimistic local caching without locking or freezing the UI!
+For premium features, I've integrated the official **bdapps Subscription API**, allowing users to unlock advanced AI capabilities through secure carrier billing. This integration follows the official bdapps documentation and is designed to provide a smooth subscription experience without requiring credit cards or additional payment gateways.
+
+Although SkillBridge AI is being built as part of the **National Android Development Bootcamp**, my vision extends beyond the competition. I want this project to evolve into a platform that genuinely helps students, aspiring developers, and engineering teams stay accountable, collaborate effectively, and build better software together.
 
 ---
 
-## 🏗️ Clean Architecture & SOLID Separation
+## Tech Stack
 
-SkillBridge AI enforces **Feature-First Clean Architecture**, isolating our code across three distinct layers per feature:
-```
-lib/
-├── app/
-│   ├── router/          # GoRouter responsive shell (StatefulShellRoute with auth guards)
-│   └── theme/           # Premium glassmorphic design system & typography tokens
-├── core/
-│   ├── errors/          # AppException sealed hierarchy & network fail-safe guards
-│   ├── network/         # Dio client with automatic exponential backoff & interceptors
-│   └── widgets/         # Reusable design system cards, buttons, and badges
-└── features/
-    ├── auth/            # Dual SaaS Web & Android phone onboarding engine
-    ├── subscription/    # bdapps Telco Carrier Billing & OTP Verification Gateway
-    ├── feed/            # Public Check-In Feed & Daily Streak Accountability Engine
-    ├── roadmap/         # AI Adaptive DAG Roadmaps (Gemini 2.5 Pro Edge Synthesis)
-    ├── mentor/          # 24/7 AI Engineering Mentor (pgvector ivfflat RAG context)
-    └── showcase/        # Verified Project Showcase & Cosine Similarity AI Matchmaking
-```
+### Frontend
+- Flutter
+- Dart
+- Material 3
+- Riverpod
+- GoRouter
 
----
+### Backend & Database
+- Supabase
+- Supabase Authentication
+- Supabase Realtime
+- Supabase Storage
 
-## 🔥 Key Features Breakdown
+### AI
+- Google Gemini AI
 
-### 1. 📲 Dual Onboarding & Telco Gateway (`lib/features/auth/` & `subscription/`)
-* **Phone Onboarding:** Instant MSISDN registration linked to local `Hive` secure vault storage.
-* **bdapps Telco Paywall:** Premium developer upgrade at **BDT 5/Day** granting full access to Gemini 2.5 Pro DAG generation, unlimited RAG code reviews, and high-priority AI teammate matchmaking.
+### Local Storage & Networking
+- Hive
+- Dio
+- Freezed
+- Json Serializable
 
-### 2. 🔥 Verifiable Daily Check-In Feed & Streak Engine (`lib/features/feed/`)
-* **No Vague Updates:** Every post requires a clear engineering summary and optional `JetBrains Mono` code snippet / diff block or verified GitHub PR link (`CheckInPostCard`).
-* **Accountability Streak Engine:** Automatically calculates daily check-ins (`🔥 18d Streak`). Missing >24 hours resets your streak, keeping developers accountable!
-
-### 3. ✨ AI Adaptive DAG Roadmaps (`lib/features/roadmap/`)
-* **Dynamic Synthesis:** Powered by **Google Gemini 2.5 Pro** via Supabase Edge Functions. Instead of static lists, our engine synthesizes interactive Directed Acyclic Graphs (DAG) where nodes have explicit prerequisites (`RoadmapMilestoneNode`).
-* **Pre-Seeded Flagship Evaluation Paths:** Includes our custom **`Senior Android & Flutter Clean Architect Roadmap (bdapps Special)`** with clickable verification tasks and node progress tracking (`0% to 100%`).
-
-### 4. 🤖 24/7 AI Engineering Mentor with pgvector RAG (`lib/features/mentor/`)
-* **Contextual Code Reviewer:** Equipped with 4 distinct modes (`General`, `Code Review`, `Debug Stack Trace`, and `Architecture RAG`).
-* **pgvector RAG Embeddings:** Hydrated with official bdapps OpenAPI rules (`S1000` validation) and Riverpod best practices to guide solo developers through complex architectural bugs.
-
-### 5. 🎯 Verified Showcase & Cosine AI Matchmaking (`lib/features/showcase/`)
-* **From Learning to Startups:** Developers publish their verified GitHub repositories (`ProjectShowcaseCard`), AI Portfolio Scores (`🔥 98 AI Score`), and open co-founder roles (`Senior Mobile Lead`, `RAG Specialist`).
-* **Instant Cosine Similarity Matchmaking:** Clicking **`🎯 AI Matchmaking with My Profile`** runs vector similarity checks against active startup listings, explaining exact compatibility matches (e.g., *"Your verified 18-day Flutter check-in streak and bdapps OTP mastery perfectly fulfill their open Mobile Lead role!"*).
+### Subscription & Billing
+- Official bdapps Subscription API
 
 ---
 
-## 🛠️ Getting Started & Setup Guide
+## Current Features
 
-### Prerequisites
-* **Flutter SDK:** `>=3.16.0 <4.0.0`
-* **Dart SDK:** `>=3.2.0 <4.0.0`
-* **Git:** For cloning and syncing with repository `https://github.com/your-hossain-bhai/SkillBuddy.git`
-
-### Quick Run Instructions (Offline Evaluation Mode)
-To ensure the evaluation panel can run and verify our platform **instantaneously (`<16ms` startup)** without external API key rate limits or network dependencies during live judging, we have pre-seeded full offline fallback hydration across all 6 modules:
-
-```bash
-# 1. Clone the repository
-git clone https://github.com/your-hossain-bhai/SkillBuddy.git
-cd SkillBuddy
-
-# 2. Get Flutter dependencies
-flutter pub get
-
-# 3. Run the application on your preferred device or emulator
-flutter run
-```
+- AI-powered learning mentor
+- Personalized learning roadmap generation
+- Daily progress tracking
+- Public community feed
+- Project showcase
+- Developer profiles
+- Team and collaborator matching
+- Challenges and achievement system
+- Real-time updates
+- Premium subscription with bdapps
+- Responsive design for mobile and web
+- Dark mode support
 
 ---
 
-## 📚 Official Documentation Sitemap
-For deep dives into our engineering specifications, visit our `docs/` folder:
-* 📄 [`docs/PRD.md`](docs/PRD.md) — Complete Product Requirements Document & Feature Epics
-* 📄 [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — System Architecture, Data Flow DAGs, and Layer Boundaries
-* 📄 [`docs/BDAPPS_COMPLIANCE.md`](docs/BDAPPS_COMPLIANCE.md) — Dedicated bdapps Evaluation Proof & Endpoint Citations
+## Project Goals
+
+The primary goal of SkillBridge AI is to create a collaborative ecosystem where developers can:
+
+- Learn consistently with AI guidance.
+- Build projects publicly and receive community feedback.
+- Stay accountable through progress tracking.
+- Find teammates for hackathons, startups, and open-source projects.
+- Showcase their skills with a growing portfolio.
+- Improve continuously through AI-powered recommendations.
 
 ---
-*Built with ❤️ for Bangladesh and Global Developers by the SkillBridge AI (SkillBuddy) Engineering Team (`https://github.com/your-hossain-bhai/SkillBuddy.git`).*
+
+## Development Philosophy
+
+While building this project, I follow a few core principles:
+
+- Write clean, readable, and maintainable code.
+- Keep the architecture modular and reusable.
+- Separate business logic from the UI.
+- Build features that can scale as the user base grows.
+- Prioritize user experience over unnecessary complexity.
+- Treat the project like a real product, not just a competition submission.
+
+---
+
+## Project Status
+
+SkillBridge AI is currently under active development. I'm continuously refining the architecture, improving the user experience, expanding AI capabilities, and implementing new features based on real-world use cases. The project will continue to evolve as I explore better ways to help developers learn, collaborate, and grow together.
+
+Feedback, suggestions, and contributions are always welcome.
